@@ -16,7 +16,7 @@ st.set_page_config(page_title="Medical RAG Chatbot", page_icon="🩺", layout="c
 def init_pinecone():
     from pinecone import Pinecone
     pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
-    index = pc.Index("your-index-name")
+    index = pc.Index("medical-knowledge-assistant")
     return index
 
 
