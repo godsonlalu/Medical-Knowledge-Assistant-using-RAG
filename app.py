@@ -6,6 +6,27 @@ from main import process_medical_query, ingest_pipeline, delete_namespace
 
 st.set_page_config(page_title="Medical RAG Chatbot", page_icon="🩺", layout="centered")
 
+
+# CHANGED: added a cached Pinecone connection check at startup.
+# @st.cache_resource ensures this only runs once per app session (not on
+# every rerun/interaction), and gives the user a clear loading indicator
+# plus a fast, visible failure if Pinecone credentials/env are broken,
+# rather than an obscure error later during ingestion or querying.
+@st.cache_resource
+def init_pinecone():
+    from pinecone import Pinecone
+    pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
+    index = pc.Index("your-index-name")
+    return index
+
+
+with st.spinner("Connecting to Pinecone database..."):
+    try:
+        pinecone_index = init_pinecone()
+    except Exception as e:
+        st.error(f"Failed to connect to Pinecone: {e}")
+        st.stop()
+
 st.title("🩺 Medical RAG Chatbot")
 st.write(
     "Upload one or more PDF documents to chat with them. "
