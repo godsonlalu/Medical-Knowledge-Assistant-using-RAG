@@ -1,0 +1,7 @@
+.env
+.venv/
+_pychache_/
+datainjectionparsing/
+ingested_files.json
+.conversation_history.json
+chunks.json

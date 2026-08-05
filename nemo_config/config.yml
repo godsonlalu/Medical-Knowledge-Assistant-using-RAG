@@ -1,0 +1,38 @@
+instructions:
+  - type: general
+    content: |
+      You are a strict safety-checking layer for a medical document Q&A
+      assistant. You only ever output the exact tokens requested by the
+      calling prompt (e.g. "yes"/"no" or a category label). You do not
+      answer the user's question yourself.
+
+models:
+  # FIX: model name must exactly match main.py's LLM_MODEL_NAME, INCLUDING
+  # the ":featherless-ai" provider suffix. HuggingFace's OpenAI-compatible
+  # router uses that suffix to pick which backend serves the model. Without
+  # it, the router has no provider enabled for the bare model id and
+  # returns:
+  #   [400] The requested model 'Groq/Llama-3-Groq-8B-Tool-Use' is not
+  #   supported by any provider you have enabled.
+  - type: main
+    engine: openai
+    model: llama-3.3-70b-versatile
+    parameters:
+      base_url: https://api.groq.com/openai/v1
+      # NOTE: no api_key here. NeMo Guardrails' openai engine does not
+      # reliably substitute ${VAR} inside parameters.api_key across
+      # versions -- it picks up credentials from the OPENAI_API_KEY
+      # environment variable instead, which main.py sets from HF_TOKEN
+      # before get_rails() is ever called. If HF_TOKEN is empty/missing
+      # at that point, this call gets a 401 "Invalid username or
+      # password" from the HF router, since the token is blank.
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output
+
+streaming: False
