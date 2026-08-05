@@ -8,3 +8,4 @@ huggingface_hub
 python-dotenv
 streamlit
 openai
+nemoguardrails
