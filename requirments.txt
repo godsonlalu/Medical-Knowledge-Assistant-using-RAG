@@ -3,8 +3,7 @@ langchain-community
 langchain-text-splitters
 PyMuPDF
 pymupdf4llm
-sentence-transformers
 pinecone
 huggingface_hub
 python-dotenv
-gunicorn
+streamlit
