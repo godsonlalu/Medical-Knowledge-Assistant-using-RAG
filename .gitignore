@@ -1,6 +1,7 @@
 .env
 .venv/
-_pycache_/
+__pycache__/
+*.pyc
 datainjectionparsing/
 ingested_files.json
 .conversation_history.json
